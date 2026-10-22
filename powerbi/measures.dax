@@ -1,0 +1,39 @@
+// =====================================================================
+// DAX measures for the Customer Churn dashboard
+// Data table name: churn   (loaded from churn_powerbi_data.csv)
+// Create them in Power BI Desktop:  Home > New measure
+// =====================================================================
+
+Total Customers = COUNTROWS ( churn )
+
+Churned Customers = CALCULATE ( COUNTROWS ( churn ), churn[Churn] = "Yes" )
+
+Retained Customers = CALCULATE ( COUNTROWS ( churn ), churn[Churn] = "No" )
+
+Churn Rate % = DIVIDE ( [Churned Customers], [Total Customers], 0 )
+
+Avg Monthly Charges = AVERAGE ( churn[MonthlyCharges] )
+
+Avg Tenure (Months) = AVERAGE ( churn[tenure] )
+
+// Revenue lost every month because churned customers stopped paying
+Monthly Revenue Lost = CALCULATE ( SUM ( churn[MonthlyCharges] ), churn[Churn] = "Yes" )
+
+High Risk Customers =
+CALCULATE (
+    COUNTROWS ( churn ),
+    churn[risk_segment] = "High",
+    churn[Churn] = "No"          // still active but flagged high risk -> retention target list
+)
+
+// Model score x monthly bill (a relative "at risk" score, not a forecast in currency)
+Revenue At Risk Score = SUM ( churn[Monthly Revenue At Risk] )
+
+Churn Rate vs Overall =
+VAR overall = CALCULATE ( [Churn Rate %], ALL ( churn ) )
+RETURN [Churn Rate %] - overall
+
+// Card subtitle text
+Churn Insight Text =
+"Overall churn: " & FORMAT ( [Churn Rate %], "0.0%" ) &
+"  |  Customers at risk: " & FORMAT ( [High Risk Customers], "#,0" )
