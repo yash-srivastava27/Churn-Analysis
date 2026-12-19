@@ -1,39 +1,57 @@
-// =====================================================================
-// DAX measures for the Customer Churn dashboard
-// Data table name: churn   (loaded from churn_powerbi_data.csv)
-// Create them in Power BI Desktop:  Home > New measure
-// =====================================================================
+// Create each measure individually in Power BI Desktop.
+// Import churn_powerbi_data.csv and rename the table to churn.
 
-Total Customers = COUNTROWS ( churn )
+Total Customers = DISTINCTCOUNT(churn[customer_id])
 
-Churned Customers = CALCULATE ( COUNTROWS ( churn ), churn[Churn] = "Yes" )
+Churned Customers =
+COALESCE(CALCULATE([Total Customers], KEEPFILTERS(churn[churn_flag] = 1)), 0)
 
-Retained Customers = CALCULATE ( COUNTROWS ( churn ), churn[Churn] = "No" )
+Retained Customers =
+COALESCE(CALCULATE([Total Customers], KEEPFILTERS(churn[churn_flag] = 0)), 0)
 
-Churn Rate % = DIVIDE ( [Churned Customers], [Total Customers], 0 )
+Churn Rate = DIVIDE([Churned Customers], [Total Customers], 0)
 
-Avg Monthly Charges = AVERAGE ( churn[MonthlyCharges] )
+Retained Customer Share = DIVIDE([Retained Customers], [Total Customers], 0)
 
-Avg Tenure (Months) = AVERAGE ( churn[tenure] )
+Total Monthly Charges = SUM(churn[monthly_charges])
 
-// Revenue lost every month because churned customers stopped paying
-Monthly Revenue Lost = CALCULATE ( SUM ( churn[MonthlyCharges] ), churn[Churn] = "Yes" )
+Active Monthly Charges =
+COALESCE(CALCULATE([Total Monthly Charges], KEEPFILTERS(churn[churn_flag] = 0)), 0)
 
-High Risk Customers =
-CALCULATE (
-    COUNTROWS ( churn ),
-    churn[risk_segment] = "High",
-    churn[Churn] = "No"          // still active but flagged high risk -> retention target list
-)
+Churned Monthly Charges =
+COALESCE(CALCULATE([Total Monthly Charges], KEEPFILTERS(churn[churn_flag] = 1)), 0)
 
-// Model score x monthly bill (a relative "at risk" score, not a forecast in currency)
-Revenue At Risk Score = SUM ( churn[Monthly Revenue At Risk] )
+Churn Revenue Share = DIVIDE([Churned Monthly Charges], [Total Monthly Charges], 0)
 
-Churn Rate vs Overall =
-VAR overall = CALCULATE ( [Churn Rate %], ALL ( churn ) )
-RETURN [Churn Rate %] - overall
+Active Customer ARPU = DIVIDE([Active Monthly Charges], [Retained Customers], 0)
 
-// Card subtitle text
-Churn Insight Text =
-"Overall churn: " & FORMAT ( [Churn Rate %], "0.0%" ) &
-"  |  Customers at risk: " & FORMAT ( [High Risk Customers], "#,0" )
+Average Monthly Charges = AVERAGE(churn[monthly_charges])
+
+Average Tenure = AVERAGE(churn[tenure])
+
+High Priority Customers =
+COALESCE(CALCULATE([Total Customers],
+    KEEPFILTERS(churn[retention_priority] = "High Priority")), 0)
+
+Priority Monthly Charges =
+COALESCE(CALCULATE([Total Monthly Charges],
+    KEEPFILTERS(churn[retention_priority] = "High Priority")), 0)
+
+High Priority High Value Customers =
+COALESCE(CALCULATE([High Priority Customers],
+    KEEPFILTERS(churn[value_segment] = "High Value")), 0)
+
+Overall Churn Benchmark =
+CALCULATE([Churn Rate], REMOVEFILTERS(churn))
+
+Churn Rate Difference = [Churn Rate] - [Overall Churn Benchmark]
+
+Churn Contribution =
+DIVIDE([Churned Customers],
+    CALCULATE([Churned Customers], REMOVEFILTERS(churn)), 0)
+
+High Priority Share of Active =
+DIVIDE([High Priority Customers], [Retained Customers], 0)
+
+Dynamic Title =
+"Telecom Customer Churn | " & FORMAT([Churn Rate], "0.0%")

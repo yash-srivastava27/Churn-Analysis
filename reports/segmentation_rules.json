@@ -1,0 +1,19 @@
+{
+  "value_q25": 35.5,
+  "value_q75": 89.85,
+  "value_rule": "Low <= Q25; High >= Q75; Medium otherwise; High wins ties.",
+  "high_priority_rule": "Churn=No AND Contract=Month-to-month AND tenure<=12.",
+  "tenure_group_order": [
+    "0-12 months",
+    "13-24 months",
+    "25-48 months",
+    "49+ months"
+  ],
+  "charge_band_order": [
+    "0-35",
+    ">35-60",
+    ">60-85",
+    ">85"
+  ],
+  "retention_priority_is_prediction": false
+}

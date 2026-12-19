@@ -1,0 +1,5 @@
+payment_method,customers,churned,monthly_charges,churned_monthly_charges,active_monthly_charges,churn_rate_pct,churn_contribution_pct,retained
+Bank transfer (automatic),1544,258,103745.4500,20091.9000,83653.5500,16.7098,13.8042,1286
+Credit card (automatic),1522,232,101231.8500,17946.6000,83285.2500,15.2431,12.4131,1290
+Electronic check,2365,1071,180345.0000,84288.7500,96056.2500,45.2854,57.3034,1294
+Mailed check,1612,308,70794.3000,16803.6000,53990.7000,19.1067,16.4794,1304

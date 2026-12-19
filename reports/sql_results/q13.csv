@@ -1,0 +1,4 @@
+value_segment,customers,churned,churn_rate_pct,monthly_charges
+Medium Value,3510,1091,31.08,238398.35
+High Value,1771,580,32.75,178548.45
+Low Value,1762,198,11.24,39169.8

@@ -1,0 +1,24 @@
+{
+  "raw_rows": 7043,
+  "raw_columns": 21,
+  "exact_duplicates_removed": 0,
+  "cleaned_rows": 7043,
+  "unique_customers": 7043,
+  "missing_values_before_imputation": {
+    "total_charges": 11
+  },
+  "zero_tenure_blank_total_charges_set_to_zero": 11,
+  "remaining_missing_values": 0,
+  "monthly_charges_iqr": {
+    "q1": 35.5,
+    "q3": 89.85,
+    "lower_fence": -46.025,
+    "upper_fence": 171.375,
+    "flagged_count": 0,
+    "treatment": "Investigate only; no valid bills changed."
+  },
+  "data_grain": "one row per customer snapshot",
+  "source_file": "telco_churn.csv",
+  "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "matches_ibm_source": true
+}

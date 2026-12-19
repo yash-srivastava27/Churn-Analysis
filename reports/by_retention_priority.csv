@@ -1,0 +1,4 @@
+retention_priority,customers,churned,monthly_charges,churned_monthly_charges,active_monthly_charges,churn_rate_pct,churn_contribution_pct,retained
+High Priority,970,0,47785.0500,0.0000,47785.0500,0.0000,0.0000,970
+Not Eligible,1869,1869,139130.8500,139130.8500,0.0000,100.0000,100.0000,0
+Standard,4204,0,269200.7000,0.0000,269200.7000,0.0000,0.0000,4204

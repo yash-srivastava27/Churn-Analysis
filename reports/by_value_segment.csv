@@ -1,0 +1,4 @@
+value_segment,customers,churned,monthly_charges,churned_monthly_charges,active_monthly_charges,churn_rate_pct,churn_contribution_pct,retained
+High Value,1771,580,178548.4500,57683.4500,120865.0000,32.7499,31.0326,1191
+Low Value,1762,198,39169.8000,4775.2000,34394.6000,11.2372,10.5939,1564
+Medium Value,3510,1091,238398.3500,76672.2000,161726.1500,31.0826,58.3735,2419

@@ -1,0 +1,16 @@
+{
+  "total_customers": 7043,
+  "churned_customers": 1869,
+  "retained_customers": 5174,
+  "churn_rate_pct": 26.54,
+  "retained_share_pct": 73.46,
+  "total_monthly_charges": 456116.6,
+  "active_monthly_charges": 316985.75,
+  "churned_monthly_charges": 139130.85,
+  "churn_revenue_share_pct": 30.5,
+  "active_arpu": 61.27,
+  "high_priority_customers": 970,
+  "high_priority_monthly_charges": 47785.05,
+  "high_priority_high_value_customers": 51,
+  "avg_monthly_charges": 64.76
+}

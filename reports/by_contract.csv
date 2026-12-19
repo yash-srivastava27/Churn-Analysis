@@ -1,0 +1,4 @@
+contract,customers,churned,monthly_charges,churned_monthly_charges,active_monthly_charges,churn_rate_pct,churn_contribution_pct,retained
+Month-to-month,3875,1655,257294.1500,120847.1000,136447.0500,42.7097,88.5500,2220
+One year,1473,166,95816.6000,14118.4500,81698.1500,11.2695,8.8818,1307
+Two year,1695,48,103005.8500,4165.3000,98840.5500,2.8319,2.5682,1647
